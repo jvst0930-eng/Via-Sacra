@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#1E3A8A" />
+<title>Via Sacra - caminho sagrado</title>
+<style>
+:root{
+  --dourado:#FFD700;
+  --azul:#1E3A8A;
+  --roxo:#6B21A8;
+  --bg:#0b1120;
+  --branco: #ffffff;
+  --vidro: rgba(255,255,255,.08);
+  --borda: rgba(255,255,255,.14);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(107,33,168,.35), transparent 60%),
+    radial-gradient(900px 600px at -10% 15%, rgba(30,58,138,.55), transparent 60%),
+    radial-gradient(600px 400px at 50% 120%, rgba(255,215,0,.18), transparent 60%),
+    var(--bg);
+  color:#eef2ff;
+  overflow-x:hidden;
+}
+.app{max-width:540px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:90px;position:relative}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:40;
+  background:linear-gradient(135deg, var(--azul) 0%, var(--roxo) 48%, #c9a227 100%);
+  padding:16px 16px 18px;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+  border-bottom:1px solid rgba(255,215,0,.35);
+}
+.head{display:flex;align-items:center;gap:12px}
+.logo{
+  width:46px;height:46px;border-radius:14px;
+  background:conic-gradient(from 210deg, #fff7c2, var(--dourado), #fff7c2);
+  display:grid;place-items:center;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.6), 0 8px 18px rgba(0,0,0,.3);
+}
+.logo svg{filter: drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.3px}
+.sub{font-size:12px;opacity:.92;margin-top:2px}
+
+/* Cards glass */
+main{padding:14px 14px 0;flex:1}
+.card{
+  background: var(--vidro);
+  border:1px solid var(--borda);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-radius:22px;
+  padding:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+  margin-bottom:14px;
+}
+.titulo-secao{display:flex;align-items:center;gap:8px;font-weight:700;margin:2px 0 10px}
+.titulo-secao .dot{width:8px;height:8px;border-radius:50%;background:var(--dourado);box-shadow:0 0 10px var(--dourado)}
+
+/* Tabbar */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:flex;gap:8px; padding:10px;
+  background:rgba(7,12,24,.75);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.tabbar-inner{max-width:540px;margin:0 auto;display:flex;gap:8px;width:100%}
+.tab-btn{
+  flex:1;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:10px 6px;border-radius:16px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+  color:#cbd5e1;font-size:11px;font-weight:600;
+  transition:.25s;
+}
+.tab-btn.active{
+  background:linear-gradient(180deg, rgba(255,215,0,.22), rgba(255,255,255,.06));
+  border-color: rgba(255,215,0,.5);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(255,215,0,.15), inset 0 0 0 1px rgba(255,215,0,.25);
+}
+.tab-btn svg{width:22px;height:22px}
+
+/* Ripple */
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.35);animation:ripple .6s linear;pointer-events:none}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+
+/* Util */
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1}
+.btn{
+  position:relative;overflow:hidden;
+  padding:11px 14px;border-radius:14px;border:1px solid var(--borda);
+  background:rgba(255,255,255,.06);color:#fff;font-weight:700;
+  backdrop-filter: blur(8px);
+  transition:.2s; cursor:pointer;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{
+  background:linear-gradient(135deg, var(--roxo), var(--azul));
+  border-color: rgba(255,215,0,.35);
+  box-shadow:0 8px 20px rgba(30,58,138,.35);
+}
+.btn.gold{
+  background:linear-gradient(135deg, #f5d554, var(--dourado));
+  color:#1e1b00;border:none;
+}
+.input{
+  width:100%;padding:12px 14px;border-radius:14px;
+  background:rgba(0,0,0,.25);border:1px solid var(--borda);color:#fff;outline:none;
+}
+.small{font-size:12px;opacity:.85}
+.muted{opacity:.75}
+.hidden{display:none !important}
+.fade-in{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none}}
+
+/* Bíblia */
+.bib-controls{display:flex;gap:8px;margin-bottom:10px}
+.chip{padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--borda);font-size:12px}
+.page-wrap{perspective:1200px}
+.page{
+  background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.15));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;padding:14px;min-height:58vh;
+  transform-origin:left center;transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .3s;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.page.flip{transform: rotateY(-18deg); opacity:.4}
+.verso{line-height:1.85;margin:.38em 0;font-size:17px}
+.verso sup{color:var(--dourado);font-weight:800;margin-right:6px;font-size:12px}
+.verso.hl{background:rgba(255,215,0,.14);outline:1px solid rgba(255,215,0,.35);border-radius:8px;padding:2px 4px}
+.nav-cap{display:flex;gap:8px;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.35);color:#ffeaa3;font-size:12px;font-weight:700}
+
+.livros-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:58vh;overflow:auto;padding-right:4px}
+.livro-btn{padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--borda);text-align:left;font-size:13px}
+.livro-btn small{display:block;opacity:.7}
+
+/* Orações */
+.oracao{border:1px solid var(--borda);border-radius:16px;overflow:hidden;margin-bottom:10px;background:rgba(0,0,0,.18)}
+.oracao-head{width:100%;text-align:left;padding:12px 14px;background:rgba(255,255,255,.04);color:#fff;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.oracao-body{padding:0 14px;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.oracao.open .oracao-body{max-height:900px;padding:12px 14px 16px}
+.oracao-linha{padding:8px 10px;border-radius:10px;margin:4px 0}
+.oracao-linha.active{background:rgba(255,215,0,.18);outline:1px solid rgba(255,215,0,.4)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.missa-mode .oracao-body{background:#000;color:#fff;font-size:22px;line-height:2;border-radius:14px}
+.missa-mode .oracao-linha.active{background:rgba(255,215,0,.25)}
+
+/* Liturgia */
+.cor-dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:6px;border:1px solid rgba(255,255,255,.4)}
+.cor.branco{background:#f8fafc}.cor.verde{background:#22c55e}.cor.vermelho{background:#ef4444}.cor.roxo{background:#8b5cf6}.cor.rosa{background:#f472b6}.cor.preto{background:#111}
+
+/* Lembretes */
+.lem-item{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--borda);margin-bottom:8px}
+.lem-item .dot{width:10px;height:10px;border-radius:50%;background:var(--dourado);margin-top:6px;box-shadow:0 0 8px var(--dourado)}
+.lem-meta{font-size:12px;opacity:.8}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#0f172a;border:1px solid var(--borda);padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:60;display:none}
+#toast.show{display:block;animation:fade .3s}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(3,6,12,.7);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:70}
+.modal.show{display:flex}
+.sheet{width:100%;max-width:540px;background:rgba(14,20,36,.96);border-top-left-radius:24px;border-top-right-radius:24px;border:1px solid var(--borda);padding:14px;max-height:80vh;overflow:auto}
+
+/* Scrollbar sutil */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:8px}
+
+@media (min-width:600px){
+  .livros-grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="head">
+      <div class="logo" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2v20M4 12h16" stroke="#1E3A8A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="10" stroke="#8b5a00" stroke-opacity=".3" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Via Sacra</h1>
+        <div class="sub">caminho sagrado • Bíblia • Orações • Liturgia</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ABA BÍBLIA -->
+    <section id="tab-biblia" class="fade-in">
+      <div class="card">
+        <div class="titulo-secao"><span class="dot"></span> Bíblia Católica (73 livros)</div>
+        <div class="bib-controls">
+          <button id="btnLivros" class="btn ripple-btn" style="white-space:nowrap">Livros</button>
+          <input id="buscaRef" class="input" placeholder="Buscar: João 3:16" inputmode="search" />
+          <button id="btnBuscar" class="btn primary ripple-btn">Ir</button>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <div class="badge" id="refAtual">—</div>
+          <div class="small muted" id="statusBiblia">Pronto</div>
+        </div>
+        <div class="page-wrap">
+          <div id="pagina" class="page">
+            <div id="versos"></div>
+          </div>
+        </div>
+        <div class="nav-cap">
+          <button id="prevCap" class="btn ripple-btn">◀ Anterior</button>
+          <button id="nextCap" class="btn ripple-btn grow">Próximo ▶</button>
+        </div>
+        <div class="small muted" style="margin-top:8px">
+          Textos bíblicos de demonstração: <b>Bíblia Livre (CC BY 4.0)</b> via bible.helloao.org.
+          <br>Para edição católica aprovada, substitua <code>BIBLIA_TRANSLATION</code> no código por sua tradução licenciada.
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA ORAÇÕES -->
+    <section id="tab-oracoes" hidden>
+      <div class="card">
+        <div class="titulo-secao"><span class="dot"></span> Orações Católicas</div>
+        <div class="toolbar">
+          <button id="toggleMissa" class="btn gold ripple-btn">Modo Missa (tela escura)</button>
+        </div>
+      </div>
+      <div id="listaOracoes"></div>
+    </section>
+
+    <!-- ABA LITURGIA -->
+    <section id="tab-liturgia" hidden>
+      <div class="card">
+        <div class="titulo-secao"><span class="dot"></span> Liturgia do Dia</div>
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <div id="litData" class="badge">—</div>
+            <div id="litTempo" class="small" style="margin-top:6px"></div>
+          </div>
+          <button id="btnAtualizarLit" class="btn ripple-btn">Atualizar</button>
+        </div>
+      </div>
+      <div class="card" id="cardLiturgia">
+        <div id="litCor" class="small"><span class="cor-dot cor branco"></span>Cor litúrgica: <b>—</b></div>
+        <div id="litConteudo" style="margin-top:8px"></div>
+        <div class="small muted" style="margin-top:10px">Fonte: liturgia.up.railway.app • Cache local de 6 horas.</div>
+      </div>
+    </section>
+
+    <!-- ABA LEMBRETES -->
+    <section id="tab-lembretes" hidden>
+      <div class="card">
+        <div class="titulo-secao"><span class="dot"></span> Lembretes</div>
+        <div class="row">
+          <button id="btnNovoLembrete" class="btn primary ripple-btn">+ Novo lembrete</button>
+          <button id="btnPermissaoNotif" class="btn ripple-btn">Ativar notificações</button>
+        </div>
+        <div class="small muted" style="margin-top:6px">Para Missas, Terço, Novenas e leituras. Funciona também no Kodular via <code>window.AndroidNotify</code>.</div>
+      </div>
+      <div id="listaLembretes"></div>
+    </section>
+  </main>
+
+  <!-- Tabbar -->
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <button class="tab-btn ripple-btn active" data-tab="tab-biblia" aria-label="Bíblia">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 5a2 2 0 0 1 2-2h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z" stroke="currentColor" stroke-width="1.6"/><path d="M8 3v5h7" stroke="currentColor" stroke-width="1.6"/></svg>
+        Bíblia
+      </button>
+      <button class="tab-btn ripple-btn" data-tab="tab-oracoes" aria-label="Orações">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M8 11c0-1.5 1-3 4-3s4 1.5 4 3c0 3-4 5-4 8 0-3-4-5-4-8Z" stroke="currentColor" stroke-width="1.6"/><path d="M6 15c0-2 2-3 2-5M18 15c0-2-2-3-2-5" stroke="currentColor" stroke-width="1.4" opacity=".8"/></svg>
+        Orações
+      </button>
+      <button class="tab-btn ripple-btn" data-tab="tab-liturgia" aria-label="Liturgia">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v5M8 7h8M7 10c0 4 2.5 7 5 9 2.5-2 5-5 5-9" stroke="currentColor" stroke-width="1.6"/><path d="M5 21h14" stroke="currentColor" stroke-width="1.6"/></svg>
+        Liturgia
+      </button>
+      <button class="tab-btn ripple-btn" data-tab="tab-lembretes" aria-label="Lembretes">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 4a7 7 0 0 1 7 7v3l2 2v1H3v-1l2-2v-3a7 7 0 0 1 7-7Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 19a3 3 0 0 0 6 0" stroke="currentColor" stroke-width="1.6"/></svg>
+        Lembretes
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- Modal Livros -->
+<div id="modalLivros" class="modal" aria-hidden="true">
+  <div class="sheet">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <div class="titulo-secao"><span class="dot"></span> Escolha o Livro</div>
+      <button class="btn ripple-btn" onclick="fecharModal('modalLivros')">Fechar</button>
+    </div>
+    <div id="gridLivros" class="livros-grid"></div>
+  </div>
+</div>
+
+<!-- Modal Lembrete -->
+<div id="modalLembrete" class="modal" aria-hidden="true">
+  <div class="sheet">
+    <div class="titulo-secao"><span class="dot"></span> Novo Lembrete</div>
+    <div class="card" style="margin:0 0 10px">
+      <input id="lemTitulo" class="input" placeholder="Título (ex: Missa dominical)" />
+      <div style="height:8px"></div>
+      <div class="row">
+        <input id="lemHora" type="time" class="input" />
+        <select id="lemRepetir" class="input">
+          <option value="diario">Diário</option>
+          <option value="domingo">Domingo</option>
+          <option value="segunda">Segunda</option>
+          <option value="terca">Terça</option>
+          <option value="quarta">Quarta</option>
+          <option value="quinta">Quinta</option>
+          <option value="sexta">Sexta</option>
+          <option value="sabado">Sábado</option>
+          <option value="unica">Data única</option>
+        </select>
+      </div>
+      <div id="wrapDataUnica" class="hidden" style="margin-top:8px">
+        <input id="lemData" type="date" class="input" />
+      </div>
+      <div style="height:8px"></div>
+      <textarea id="lemNota" class="input" rows="3" placeholder="Nota opcional"></textarea>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ripple-btn" onclick="fecharModal('modalLembrete')">Cancelar</button>
+      <button id="salvarLembrete" class="btn primary ripple-btn">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ========= CONFIGURAÇÃO =========
+   TROQUE AQUI para usar sua tradução católica licenciada.
+   A API de demonstração usa "por_blivre" (domínio público).
+   Exemplo: const BIBLIA_TRANSLATION = 'por_catolica';
+=================================== */
+const BIBLIA_TRANSLATION = 'BPM';
+const BIBLIA_API_BASE = `https://bible.helloao.org/api/${BIBLIA_TRANSLATION}/`;
+
+/* ======= Utilidades ======= */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+function ripple(e){ const btn=e.currentTarget; const r=document.createElement('span'); const rect=btn.getBoundingClientRect(); const size=Math.max(rect.width,rect.height); r.className='ripple'; r.style.width=r.style.height=size+'px'; r.style.left=(e.clientX-rect.left-size/2)+'px'; r.style.top=(e.clientY-rect.top-size/2)+'px'; btn.appendChild(r); setTimeout(()=>r.remove(),600); }
+$$('.ripple-btn').forEach(b=>b.addEventListener('click',ripple));
+document.addEventListener('click',e=>{ const b=e.target.closest('.ripple-btn'); if(b) ripple(e); });
+
+function showTab(id){
+  $$('main section').forEach(s=>s.hidden=true);
+  $('#'+id).hidden=false;
+  $$('.tab-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
+  localStorage.setItem('luzdivina.tab', id);
+}
+$$('.tab-btn').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+showTab(localStorage.getItem('luzdivina.tab')||'tab-biblia');
+
+/* ======= Função para Kodular ======= */
+window.AndroidNotify = function(title, body){
+  try{
+    if(window.Android && typeof window.Android.notify === 'function'){
+      window.Android.notify(title, body);
+    }
+  }catch(e){}
+};
+
+/* ======= BÍBLIA - 73 livros ======= */
+const LIVROS = [
+  {pt:'Gênesis', id:'GEN', caps:50}, {pt:'Êxodo', id:'EXO', caps:40}, {pt:'Levítico', id:'LEV', caps:27},
+  {pt:'Números', id:'NUM', caps:36}, {pt:'Deuteronômio', id:'DEU', caps:34},
+  {pt:'Josué', id:'JOS', caps:24}, {pt:'Juízes', id:'JDG', caps:21}, {pt:'Rute', id:'RUT', caps:4},
+  {pt:'1 Samuel', id:'1SA', caps:31}, {pt:'2 Samuel', id:'2SA', caps:24},
+  {pt:'1 Reis', id:'1KI', caps:22}, {pt:'2 Reis', id:'2KI', caps:25},
+  {pt:'1 Crônicas', id:'1CH', caps:29}, {pt:'2 Crônicas', id:'2CH', caps:36},
+  {pt:'Esdras', id:'EZR', caps:10}, {pt:'Neemias', id:'NEH', caps:13},
+  {pt:'Tobias', id:'TOB', caps:14, deutero:true},
+  {pt:'Judite', id:'JDT', caps:16, deutero:true},
+  {pt:'Ester', id:'EST', caps:10},
+  {pt:'1 Macabeus', id:'1MA', caps:16, deutero:true},
+  {pt:'2 Macabeus', id:'2MA', caps:15, deutero:true},
+  {pt:'Jó', id:'JOB', caps:42}, {pt:'Salmos', id:'PSA', caps:150},
+  {pt:'Provérbios', id:'PRO', caps:31}, {pt:'Eclesiastes', id:'ECC', caps:12},
+  {pt:'Cânticos', id:'SNG', caps:8},
+  {pt:'Sabedoria', id:'WIS', caps:19, deutero:true},
+  {pt:'Eclesiástico', id:'SIR', caps:51, deutero:true},
+  {pt:'Isaías', id:'ISA', caps:66}, {pt:'Jeremias', id:'JER', caps:52},
+  {pt:'Lamentações', id:'LAM', caps:5}, {pt:'Baruc', id:'BAR', caps:6, deutero:true},
+  {pt:'Ezequiel', id:'EZK', caps:48}, {pt:'Daniel', id:'DAN', caps:14},
+  {pt:'Oséias', id:'HOS', caps:14}, {pt:'Joel', id:'JOL', caps:3},
+  {pt:'Amós', id:'AMO', caps:9}, {pt:'Abdias', id:'OBA', caps:1},
+  {pt:'Jonas', id:'JON', caps:4}, {pt:'Miquéias', id:'MIC', caps:7},
+  {pt:'Naum', id:'NAM', caps:3}, {pt:'Habacuque', id:'HAB', caps:3},
+  {pt:'Sofonias', id:'ZEP', caps:3}, {pt:'Ageu', id:'HAG', caps:2},
+  {pt:'Zacarias', id:'ZEC', caps:14}, {pt:'Malaquias', id:'MAL', caps:4},
+  {pt:'Mateus', id:'MAT', caps:28}, {pt:'Marcos', id:'MRK', caps:16},
+  {pt:'Lucas', id:'LUK', caps:24}, {pt:'João', id:'JHN', caps:21},
+  {pt:'Atos', id:'ACT', caps:28}, {pt:'Romanos', id:'ROM', caps:16},
+  {pt:'1 Coríntios', id:'1CO', caps:16}, {pt:'2 Coríntios', id:'2CO', caps:13},
+  {pt:'Gálatas', id:'GAL', caps:6}, {pt:'Efésios', id:'EPH', caps:6},
+  {pt:'Filipenses', id:'PHP', caps:4}, {pt:'Colossenses', id:'COL', caps:4},
+  {pt:'1 Tessalonicenses', id:'1TH', caps:5}, {pt:'2 Tessalonicenses', id:'2TH', caps:3},
+  {pt:'1 Timóteo', id:'1TI', caps:6}, {pt:'2 Timóteo', id:'2TI', caps:4},
+  {pt:'Tito', id:'TIT', caps:3}, {pt:'Filêmon', id:'PHM', caps:1},
+  {pt:'Hebreus', id:'HEB', caps:13}, {pt:'Tiago', id:'JAS', caps:5},
+  {pt:'1 Pedro', id:'1PE', caps:5}, {pt:'2 Pedro', id:'2PE', caps:3},
+  {pt:'1 João', id:'1JN', caps:5}, {pt:'2 João', id:'2JN', caps:1},
+  {pt:'3 João', id:'3JN', caps:1}, {pt:'Judas', id:'JUD', caps:1},
+  {pt:'Apocalipse', id:'REV', caps:22},
+];
+
+const mapaLivros = {};
+LIVROS.forEach(l=>{ mapaLivros[normalize(l.pt)] = l; mapaLivros[normalize(l.id)] = l; });
+
+function normalize(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim(); }
+
+let estadoBiblia = JSON.parse(localStorage.getItem('luzdivina.biblia')||'{"livro":"JHN","cap":3}')||{livro:'John',cap:3};
+function livroAtual(){ return LIVROS.find(l=>l.id===estadoBiblia.livro) || LIVROS[42]; }
+
+function abrirModal(id){ $('#'+id).classList.add('show'); }
+function fecharModal(id){ $('#'+id).classList.remove('show'); }
+
+function renderGridLivros(){
+  const grid = $('#gridLivros'); grid.innerHTML='';
+  LIVROS.forEach(l=>{
+    const b=document.createElement('button');
+    b.className='livro-btn ripple-btn';
+    b.innerHTML=`${l.pt}<small>${l.caps} cap${l.deutero?' • deuterocanônico':''}</small>`;
+    b.onclick=()=>{ estadoBiblia.livro=l.id; estadoBiblia.cap=1; salvarEstadoBiblia(); carregarCapitulo(); fecharModal('modalLivros'); };
+    grid.appendChild(b);
+  });
+}
+$('#btnLivros').onclick=()=>{ renderGridLivros(); abrirModal('modalLivros'); };
+
+async function carregarCapitulo(destaqueVerso=null){
+  const l=livroAtual(); const cap=estadoBiblia.cap;
+  $('#refAtual').textContent = `${l.pt} ${cap}`;
+  $('#statusBiblia').textContent='Carregando...';
+  const pagina=$('#pagina'); pagina.classList.add('flip');
+  setTimeout(async ()=>{
+    try{
+      const url = `${BIBLIA_API_BASE}${l.id}.${cap}`;
+      const res = await fetch(url);
+      if(!res.ok) throw new Error('nao encontrado');
+      const data = await res.json();
+      const versos = data.numberOfVerses ? data.verses : (data.chapter?.verses||[]);
+      const box = $('#versos'); box.innerHTML='';
+      versos.forEach(v=>{
+        const p=document.createElement('p'); p.className='verso'; p.dataset.v=v.number;
+        p.innerHTML=`<sup>${v.number}</sup> ${v.text||''}`;
+        if(destaqueVerso && v.number===destaqueVerso) p.classList.add('hl');
+        box.appendChild(p);
+      });
+      $('#statusBiblia').textContent='Pronto';
+      if(destaqueVerso){ document.querySelector(`.verso[data-v="${destaqueVerso}"]`)?.scrollIntoView({behavior:'smooth',block:'center'}); }
+      else { box.parentElement.scrollTop=0; }
+      salvarEstadoBiblia();
+    }catch(e){
+      $('#versos').innerHTML = `<div class="small">
+        <b>Conteúdo não disponível nesta tradução de demonstração.</b><br>
+        ${l.deutero? 'Livro deuterocanônico (Tobias, Judite, Macabeus, Sabedoria, Eclesiástico, Baruc) normalmente ausente em Bíblias protestantes.':''}
+        <br><br>
+        Use a aba <b>Liturgia</b> para ler as leituras do dia aprovadas, ou substitua <code>BIBLIA_TRANSLATION</code> no código por sua edição católica licenciada.
+      </div>`;
+      $('#statusBiblia').textContent='Aviso';
+    }finally{
+      pagina.classList.remove('flip');
+    }
+  },180);
+}
+function salvarEstadoBiblia(){ localStorage.setItem('luzdivina.biblia', JSON.stringify(estadoBiblia)); }
+$('#prevCap').onclick=()=>{ if(estadoBiblia.cap>1){estadoBiblia.cap--; carregarCapitulo();} else {toast('Início do livro');}};
+$('#nextCap').onclick=()=>{ const l=livroAtual(); if(estadoBiblia.cap<l.caps){estadoBiblia.cap++; carregarCapitulo();} else {toast('Fim do livro');}};
+let touchStartX=0;
+$('#pagina').addEventListener('touchstart',e=>touchStartX=e.touches[0].clientX);
+$('#pagina').addEventListener('touchend',e=>{ const dx=e.changedTouches[0].clientX-touchStartX; if(Math.abs(dx)>50){ dx<0? $('#nextCap').click(): $('#prevCap').click(); }});
+
+function parseReferencia(txt){
+  const m = txt.trim().match(/^(.+?)\s+(\d+)(?::(\d+))?$/);
+  if(!m) return null;
+  const nome = normalize(m[1]); const cap = parseInt(m[2],10); const ver = m[3]?parseInt(m[3],10):null;
+  const livro = mapaLivros[nome];
+  if(!livro) return null;
+  return {livro, cap, ver};
+}
+$('#btnBuscar').onclick=()=>{
+  const ref=$('#buscaRef').value;
+  const p=parseReferencia(ref);
+  if(!p){ toast('Formato: Livro capítulo:versículo. Ex: João 3:16'); return; }
+  estadoBiblia.livro=p.livro.id; estadoBiblia.cap=Math.min(Math.max(1,p.cap), p.livro.caps);
+  carregarCapitulo(p.ver);
+};
+$('#buscaRef').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#btnBuscar').click(); });
+carregarCapitulo();
+
+/* ======= ORAÇÕES ======= */
+const ORACOES = [
+  {t:'Pai Nosso', linhas:[
+    'Pai nosso que estais nos céus,','santificado seja o vosso nome;',
+    'venha a nós o vosso reino;','seja feita a vossa vontade,',
+    'assim na terra como no céu.','O pão nosso de cada dia nos dai hoje;',
+    'perdoai-nos as nossas ofensas,','assim como nós perdoamos a quem nos tem ofendido;',
+    'e não nos deixeis cair em tentação,','mas livrai-nos do mal. Amém.'
+  ]},
+  {t:'Ave Maria', linhas:[
+    'Ave Maria, cheia de graça,','o Senhor é convosco,',
+    'bendita sois vós entre as mulheres,','e bendito é o fruto do vosso ventre, Jesus.',
+    'Santa Maria, Mãe de Deus,','rogai por nós, pecadores,',
+    'agora e na hora da nossa morte. Amém.'
+  ]},
+  {t:'Glória ao Pai', linhas:['Glória ao Pai, ao Filho e ao Espírito Santo.','Como era no princípio, agora e sempre. Amém.']},
+  {t:'Credo Niceno-Constantinopolitano', linhas:[
+    'Creio em um só Deus, Pai todo-poderoso, criador do céu e da terra,',
+    'de todas as coisas visíveis e invisíveis.',
+    'Creio em um só Senhor, Jesus Cristo, Filho Unigênito de Deus,',
+    'nascido do Pai antes de todos os séculos:',
+    'Deus de Deus, Luz da Luz, Deus verdadeiro de Deus verdadeiro;',
+    'gerado, não criado, consubstancial ao Pai.',
+    'Por Ele todas as coisas foram feitas.',
+    'E por nós, homens, e para nossa salvação, desceu dos céus,',
+    'e se encarnou pelo Espírito Santo, no seio da Virgem Maria, e se fez homem.',
+    'Também por nós foi crucificado sob Pôncio Pilatos; padeceu e foi sepultado.',
+    'Ressuscitou ao terceiro dia, conforme as Escrituras,',
+    'e subiu aos céus, onde está sentado à direita do Pai.',
+    'E de novo há de vir, em sua glória, para julgar os vivos e os mortos;',
+    'e o seu reino não terá fim.',
+    'Creio no Espírito Santo, Senhor que dá a vida,',
+    'e procede do Pai e do Filho;',
+    'e com o Pai e o Filho é adorado e glorificado:',
+    'Ele que falou pelos profetas.',
+    'Creio na Igreja, una, santa, católica e apostólica.',
+    'Professo um só batismo para remissão dos pecados.',
+    'E espero a ressurreição dos mortos e a vida do mundo que há de vir. Amém.'
+  ]},
+  {t:'Credo dos Apóstolos', linhas:[
+    'Creio em Deus Pai todo-poderoso, criador do céu e da terra.',
+    'E em Jesus Cristo, seu único Filho, nosso Senhor,',
+    'que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria,',
+    'padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado;',
+    'desceu à mansão dos mortos; ressuscitou ao terceiro dia;',
+    'subiu aos céus, está sentado à direita de Deus Pai todo-poderoso,',
+    'donde há de vir a julgar os vivos e os mortos.',
+    'Creio no Espírito Santo, na santa Igreja católica,',
+    'na comunhão dos santos, na remissão dos pecados,',
+    'na ressurreição da carne, na vida eterna. Amém.'
+  ]},
+  {t:'Salve Rainha', linhas:[
+    'Salve, Rainha, Mãe de misericórdia,','vida, doçura e esperança nossa, salve!',
+    'A vós bradamos os degredados filhos de Eva.',
+    'A vós suspiramos, gemendo e chorando neste vale de lágrimas.',
+    'Eia, pois, advogada nossa,','esses vossos olhos misericordiosos a nós volvei,',
+    'e depois deste desterro, mostrai-nos Jesus,','bendito fruto do vosso ventre,',
+    'ó clemente, ó piedosa, ó doce sempre Virgem Maria.',
+    'Rogai por nós, Santa Mãe de Deus,','para que sejamos dignos das promessas de Cristo. Amém.'
+  ]},
+  {t:'Ato de Contrição', linhas:[
+    'Meu Deus, estou arrependido de todo o coração de Vos ter ofendido,',
+    'porque sois tão bom e amável.',
+    'Prometo, com a vossa graça, não tornar a ofender-Vos e fazer penitência. Amém.'
+  ]},
+  {t:'Santo Anjo do Senhor', linhas:[
+    'Santo Anjo do Senhor,','meu zeloso guardador,',
+    'se a ti me confiou a piedade divina,','sempre me rege, me guarda, me governa e ilumina. Amém.'
+  ]},
+  {t:'Vinde Espírito Santo', linhas:[
+    'Vinde, Espírito Santo, enchei os corações dos vossos fiéis',
+    'e acendei neles o fogo do vosso amor.',
+    'Enviai o vosso Espírito e tudo será criado,',
+    'e renovareis a face da terra. Amém.'
+  ]},
+  {t:'Magnificat (Lc 1,46-55)', linhas:[
+    'A minha alma engrandece ao Senhor,','e o meu espírito se alegra em Deus, meu Salvador,',
+    'pois olhou para a humildade de sua serva.','Doravante todas as gerações me chamarão bem-aventurada,',
+    'porque o Todo-Poderoso fez em mim maravilhas.','Santo é o seu nome.',
+    'Sua misericórdia se estende de geração em geração','sobre aqueles que o temem.',
+    'Manifestou o poder do seu braço,','dispersou os soberbos.',
+    'Derrubou os poderosos de seus tronos e elevou os humildes.',
+    'Encheu de bens os famintos e despediu os ricos de mãos vazias.',
+    'Socorreu Israel, seu servo, lembrando-se de sua misericórdia,',
+    'como tinha prometido a nossos pais,','em favor de Abraão e de sua descendência para sempre. Amém.'
+  ]},
+  {t:'Angelus', linhas:[
+    'O Anjo do Senhor anunciou a Maria...','E Ela concebeu do Espírito Santo. (Ave Maria)',
+    'Eis aqui a escrava do Senhor...','Faça-se em mim segundo a vossa palavra. (Ave Maria)',
+    'E o Verbo se fez carne...','E habitou entre nós. (Ave Maria)',
+    'Rogai por nós, Santa Mãe de Deus.','Para que sejamos dignos das promessas de Cristo.',
+    'Oremos: Infundi, Senhor, a vossa graça em nossas almas,',
+    'para que, conhecendo a encarnação de Cristo,','cheguemos à glória da ressurreição. Por Cristo, nosso Senhor. Amém.'
+  ]},
+  {t:'Santo Terço – Mistérios', linhas:[
+    'Gozosos (segunda e sábado): Anunciação, Visitação, Nascimento, Apresentação, Encontro no Templo.',
+    'Luminosos (quinta): Batismo, Caná, Anúncio do Reino, Transfiguração, Eucaristia.',
+    'Dolorosos (terça e sexta): Agonia, Flagelação, Coroação, Cruz, Crucifixão.',
+    'Gloriosos (quarta e domingo): Ressurreição, Ascensão, Pentecostes, Assunção, Coroação de Maria.',
+    'Reze: Creio, Pai Nosso, 3 Ave-Marias, Glória. Em cada mistério: Pai Nosso, 10 Ave-Marias, Glória, Ó meu Jesus...'
+  ]},
+];
+
+function renderOracoes(){
+  const wrap=$('#listaOracoes'); wrap.innerHTML='';
+  ORACOES.forEach((o,i)=>{
+    const div=document.createElement('div'); div.className='oracao';
+    div.innerHTML=`
+      <button class="oracao-head ripple-btn"><span>${o.t}</span><span>▾</span></button>
+      <div class="oracao-body">
+        <div class="linhas">${o.linhas.map((l,idx)=>`<div class="oracao-linha" data-i="${idx}">${l}</div>`).join('')}</div>
+        <div class="toolbar">
+          <button class="btn ripple-btn btn-acompanhar">Acompanhar (toque p/ avançar)</button>
+          <button class="btn ripple-btn btn-reset">Reiniciar</button>
+        </div>
+      </div>`;
+    const head=div.querySelector('.oracao-head');
+    head.onclick=()=>div.classList.toggle('open');
+    const linhas=div.querySelectorAll('.oracao-linha');
+    let idx=-1;
+    const avancar=()=>{ if(idx>=0) linhas[idx].classList.remove('active'); idx=(idx+1)%linhas.length; linhas[idx].classList.add('active'); linhas[idx].scrollIntoView({behavior:'smooth',block:'center'}); };
+    div.querySelector('.btn-acompanhar').onclick=avancar;
+    div.querySelector('.btn-reset').onclick=()=>{ linhas.forEach(l=>l.classList.remove('active')); idx=-1; };
+    div.querySelector('.linhas').addEventListener('click',avancar);
+    wrap.appendChild(div);
+  });
+}
+renderOracoes();
+$('#toggleMissa').onclick=()=>{ document.body.classList.toggle('missa-mode'); toast(document.body.classList.contains('missa-mode')?'Modo Missa ativado':'Modo Missa desativado'); };
+
+/* ======= LITURGIA ======= */
+async function carregarLiturgia(force=false){
+  const chave='luzdivina.liturgia'; const agora=Date.now(); const seisH=6*60*60*1000;
+  const cache = JSON.parse(localStorage.getItem(chave)||'null');
+  if(cache && !force && (agora - cache.ts < seisH)){ renderLiturgia(cache.data); return; }
+  try{
+    $('#litConteudo').innerHTML='Carregando...';
+    const res = await fetch('https://liturgia.up.railway.app/');
+    if(!res.ok) throw new Error('API');
+    const data = await res.json();
+    localStorage.setItem(chave, JSON.stringify({ts:agora, data}));
+    renderLiturgia(data);
+  }catch(e){
+    $('#litConteudo').innerHTML = `<div class="small">Não foi possível carregar agora. Verifique sua conexão. Os dados em cache continuarão disponíveis.</div>`;
+    if(cache) renderLiturgia(cache.data);
+  }
+}
+function renderLiturgia(d){
+  // Tolerante a variações da API
+  const dataTxt = d.data || d.dataLiturgica || d.date || '';
+  const tempo = d.liturgia || d.tempo || d.santo || '';
+  const cor = (d.cor || d.corLiturgica || 'branco').toLowerCase();
+  $('#litData').textContent = dataTxt ? new Date(dataTxt).toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'long'}) : 'Hoje';
+  $('#litTempo').textContent = tempo;
+  const corEl=$('#litCor'); corEl.innerHTML = `<span class="cor-dot cor ${cor}"></span>Cor litúrgica: <b>${cor.charAt(0).toUpperCase()+cor.slice(1)}</b>`;
+  const bloco = (titulo, obj)=> obj ? `<div style="margin:10px 0"><div class="badge">${titulo}</div><div style="margin-top:6px"><b>${obj.referencia||obj.titulo||''}</b><div class="small" style="margin-top:4px;white-space:pre-wrap">${(obj.texto||obj.conteudo||'').toString().slice(0,1200)}</div></div></div>` : '';
+  const html = [
+    bloco('Primeira Leitura', d.primeiraLeitura || d.primeira_leitura),
+    bloco('Salmo', d.salmo),
+    bloco('Segunda Leitura', d.segundaLeitura || d.segunda_leitura),
+    bloco('Evangelho', d.evangelho),
+  ].join('') || `<pre class="small" style="white-space:pre-wrap">${JSON.stringify(d,null,2)}</pre>`;
+  $('#litConteudo').innerHTML = html;
+}
+$('#btnAtualizarLit').onclick=()=>carregarLiturgia(true);
+carregarLiturgia();
+
+/* ======= LEMBRETES ======= */
+let lembretes = JSON.parse(localStorage.getItem('luzdivina.lembretes')||'[]');
+function salvarLembretes(){ localStorage.setItem('luzdivina.lembretes', JSON.stringify(lembretes)); renderLembretes(); }
+function renderLembretes(){
+  const w=$('#listaLembretes'); w.innerHTML='';
+  if(!lembretes.length){ w.innerHTML=`<div class="card small muted">Nenhum lembrete ainda. Toque em "+ Novo lembrete".</div>`; return; }
+  lembretes.forEach((l,i)=>{
+    const div=document.createElement('div'); div.className='lem-item';
+    div.innerHTML=`<div class="dot"></div>
+      <div class="grow">
+        <div><b>${l.titulo}</b></div>
+        <div class="lem-meta">${l.repetir!=='unica'? (l.repetir.charAt(0).toUpperCase()+l.repetir.slice(1)) : new Date(l.data).toLocaleDateString('pt-BR')} às ${l.hora}${l.nota?' • '+l.nota:''}</div>
+      </div>
+      <button class="btn ripple-btn" data-del="${i}">Excluir</button>`;
+    w.appendChild(div);
+  });
+  w.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ lembretes.splice(parseInt(b.dataset.del),10); salvarLembretes(); toast('Lembrete removido'); });
+}
+renderLembretes();
+
+$('#btnNovoLembrete').onclick=()=>{ abrirModal('modalLembrete'); };
+$('#lemRepetir').onchange=()=>{ $('#wrapDataUnica').classList.toggle('hidden', $('#lemRepetir').value!=='unica'); };
+$('#salvarLembrete').onclick=()=>{
+  const t=$('#lemTitulo').value.trim(); const h=$('#lemHora').value; const r=$('#lemRepetir').value; const n=$('#lemNota').value.trim(); const dt=$('#lemData').value;
+  if(!t || !h || (r==='unica' && !dt)){ toast('Preencha título, hora e data'); return; }
+  lembretes.push({id:Date.now(), titulo:t, hora:h, repetir:r, data:dt, nota:n, ultimo:' '});
+  salvarLembretes(); fecharModal('modalLembrete'); toast('Lembrete salvo');
+  $('#lemTitulo').value=''; $('#lemNota').value=''; $('#lemHora').value=''; $('#lemData').value='';
+};
+
+$('#btnPermissaoNotif').onclick=async ()=>{
+  try{
+    if(!('Notification' in window)){ toast('Notificações não suportadas neste WebView'); return; }
+    const perm = await Notification.requestPermission();
+    toast(perm==='granted'?'Notificações ativadas':'Permissão negada');
+  }catch{ toast('Não foi possível solicitar permissão'); }
+};
+
+function notificar(titulo, corpo){
+  // 1) Kodular
+  window.AndroidNotify(titulo, corpo);
+  // 2) Web Notification
+  if('Notification' in window && Notification.permission==='granted'){
+    try{ new Notification(titulo, {body:corpo}); }catch{}
+  }
+  // 3) Toast in-app
+  toast(`${titulo}: ${corpo}`);
+}
+
+// Verificação a cada minuto
+setInterval(()=>{
+  const agora=new Date();
+  const hh=String(agora.getHours()).padStart(2,'0'); const mm=String(agora.getMinutes()).padStart(2,'0');
+  const hojeStr = agora.toISOString().slice(0,10); const diaSem = ['domingo','segunda','terca','quarta','quinta','sexta','sabado'][agora.getDay()];
+  lembretes.forEach(l=>{
+    if(l.hora!==`${hh}:${mm}`) return;
+    const chaveHoje = `${hojeStr}-${l.id}`;
+    if(l.ultimo===chaveHoje) return; // já disparou neste minuto
+    const deve = l.repetir==='diario' || l.repetir===diaSem || (l.repetir==='unica' && l.data===hojeStr);
+    if(deve){ l.ultimo=chaveHoje; salvarLembretes(); notificar('Via Sacra', l.titulo + (l.nota?` — ${l.nota}`:'')); }
+  });
+}, 30000); // checa a cada 30s para maior precisão
+
+/* ======= Abrir/fechar modais tocando fora ======= */
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('show'); }));
+
+/* ======= Atalho: abrir última posição bíblica ao iniciar ======= */
+window.addEventListener('load', ()=>{ /* já carregado */ });
+</script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>
